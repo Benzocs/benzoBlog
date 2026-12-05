@@ -68,8 +68,8 @@ header.site-head {
   gap: 6px;
 }
 .site-head .mark .avatar-sm {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid var(--hairline);
@@ -88,7 +88,6 @@ header.site-head {
   color: var(--amber-dim);
   flex-shrink: 0;
 }
-.site-head .mark .bracket { color: var(--amber); }
 .site-head .mark .cursor {
   display: inline-block;
   width: 8px;
