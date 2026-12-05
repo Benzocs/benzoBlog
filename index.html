@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>0xHandle — Red Team Notes</title>
-<meta name="description" content="Red team operator. Adversary simulation, tooling va detection haqida qisqa yozuvlar.">
+<title>benzo — Red Team Notes</title>
+<meta name="description" content="Red team operator. Short notes on adversary simulation, tooling, and detection.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🜂</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,65 +12,79 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div class="shell">
 
   <header class="site-head">
-    <div class="mark"><span class="bracket">[</span>0xHandle<span class="bracket">]</span><span class="cursor"></span></div>
+    <div class="mark">
+      <!-- Replace with your photo: <img src="assets/profile.jpg" alt="benzo" class="avatar-sm"> -->
+      <div class="avatar-placeholder">bz</div>
+      <span class="bracket">[</span>benzo<span class="bracket">]</span><span class="cursor"></span>
+    </div>
     <nav class="site-nav">
-      <a href="index.html">Bosh sahifa</a>
-      <a href="about.html">Men haqimda</a>
-      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <a href="index.html" class="active">Posts</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/Benzocs" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </header>
 
   <section class="hero">
-    <div class="prompt"><span class="amber">root@ops</span>:~$ cat intro.txt</div>
-    <h1>Red team operator. Hujum texnikalarini o'rganaman, sinab ko'raman, yozib qoldiraman.</h1>
-    <p class="bio">
-      Bu yerda adversary simulation, EDR/AV bypass kontseptsiyalari, C2 tooling va
-      operatsion xavfsizlik (OPSEC) haqida qisqa va amaliy postlar e'lon qilaman.
-      Maqsad — bilimni ulashish va himoya tomonga ham foydali bo'lish.
-    </p>
-    <div class="links">
-      <a href="https://github.com/" target="_blank" rel="noopener">github</a>
-      <a href="https://twitter.com/" target="_blank" rel="noopener">twitter/x</a>
-      <a href="mailto:you@example.com">email</a>
+    <div class="hero-text">
+      <div class="prompt"><span class="amber">benzo@kali</span>:~$ cat whoami.txt</div>
+      <h1>Red team operator. I break things, document them, and help fix them.</h1>
+      <p class="bio">
+        Short notes on adversary simulation, EDR/AV internals, C2 tooling,
+        and operational security. Everything here is for education — tested only
+        in authorized environments.
+      </p>
+      <div class="links">
+        <a href="https://github.com/Benzocs" target="_blank" rel="noopener">github</a>
+        <a href="https://twitter.com/" target="_blank" rel="noopener">twitter</a>
+        <a href="mailto:you@example.com">email</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <!-- Drop your photo at assets/profile.jpg and uncomment this line: -->
+      <!-- <img src="assets/profile.jpg" alt="benzo" class="avatar-lg"> -->
+      <div class="avatar-placeholder-lg">your<br>photo</div>
     </div>
   </section>
 
   <section class="post-list">
 
     <article class="post-item">
-      <div class="date"><span class="day">05</span>Dek</div>
+      <div class="date"><span class="day">05</span>Dec</div>
       <div>
-        <h2><a href="posts/amsi-bypass-concepts.html">AMSI va EDR: signature asosidagi tekshiruvlarni tushunish</a></h2>
-        <p class="excerpt">AMSI qanday ishlaydi, nega ko'pchilik oddiy obfuskatsiya ishlamay qoladi va detection engineerlar buni qanday yopishi mumkin — kontseptual darajada ko'rib chiqamiz.</p>
+        <h2><a href="posts/amsi-bypass-concepts.html">AMSI & EDR: understanding signature-based scanning</a></h2>
+        <p class="excerpt">How AMSI works, why basic obfuscation stops being enough, and how detection engineers can track these evasion patterns — at a conceptual level.</p>
         <div class="meta">
           <span class="tag">edr</span>
           <span class="tag">windows</span>
           <span class="tag">detection</span>
-          <span>4 daqiqa</span>
+          <span>4 min read</span>
         </div>
       </div>
     </article>
 
+    <!-- TEMPLATE: copy this block for each new post
     <article class="post-item">
-      <div class="date"><span class="day">—</span>—</div>
+      <div class="date"><span class="day">DD</span>Mon</div>
       <div>
-        <h2><a href="#">Keyingi post shu yerda chiqadi</a></h2>
-        <p class="excerpt">Yangi texnika yoki tooling haqida yozganingizda, shu blokni nusxalab, posts/ papkasiga yangi HTML fayl qo'shing.</p>
+        <h2><a href="posts/your-post-slug.html">Post title here</a></h2>
+        <p class="excerpt">Short description of the post, 1–2 sentences.</p>
         <div class="meta">
-          <span class="tag">draft</span>
+          <span class="tag">tag1</span>
+          <span class="tag">tag2</span>
+          <span>X min read</span>
         </div>
       </div>
     </article>
+    -->
 
   </section>
 
   <footer class="site-foot">
-    <span>&copy; 2026 0xHandle</span>
-    <span>Qurilgan: oddiy HTML + CSS, GitHub Pages orqali joylangan</span>
+    <span>&copy; 2026 benzo</span>
+    <span>plain HTML + CSS &mdash; hosted on GitHub Pages</span>
   </footer>
 
 </div>
