@@ -1,9 +1,8 @@
 # benzo — Red Team Notes
 
-Personal static blog hosted on GitHub Pages, with a local Markdown publishing workspace.
-The public site remains plain HTML/CSS/JS: no Node build chain and no database.
+Personal static blog hosted on GitHub Pages, with a local Markdown publishing workspace. The public site remains plain HTML/CSS/JS: no Node build chain and no database.
 
-## Run the local Writer
+## Run benzo Writer v3
 
 From the repository root:
 
@@ -11,42 +10,50 @@ From the repository root:
 python3 writer/server.py
 ```
 
-Open http://127.0.0.1:8765/writer/. Keep the terminal running while writing.
-The Writer binds to localhost only and writes directly into this project.
+Open http://127.0.0.1:8765/writer/. Keep the terminal running while writing. The local server binds to `127.0.0.1` only and writes directly into this project.
 
-### Writer workflow
+## Writer v3 features
 
-1. Fill in title, date, slug, excerpt and comma-separated tags.
-2. Write Markdown; the reader preview updates live.
-3. Use IMAGE / GIF to upload PNG, JPG, WEBP or GIF files (up to 12 MB).
-4. Review the preview and choose PUBLISH TO BLOG.
-5. Review the generated page, then commit and push:
+- **Draft manager:** drafts are stored as JSON under `writer/data/drafts/` and survive browser restarts.
+- **Server autosave:** editor changes are saved automatically after a short pause; use **SAVE DRAFT** to force a save.
+- **Published post manager:** browse existing articles, reopen them in the editor, and update their content and homepage card.
+- **Delete controls:** delete a draft, or delete a published post and its homepage card after confirmation.
+- **Media workflow:** upload multiple images/GIFs, drag files into the editor, or paste a screenshot from the clipboard. PNG, JPG, WEBP, GIF and sanitized SVG are supported (12 MB each). SVGs are stored under `assets/diagrams/`.
+- **Markdown preview:** GFM Markdown, fenced code blocks, syntax highlighting, callouts, live Mermaid rendering and SVG diagram uploads. Mermaid diagrams retain their source in a collapsible section in published posts.
+- **Safe publishing modes:** creating a post refuses to overwrite an existing slug. Editing a published post explicitly uses update mode; its URL slug is locked to protect inbound links.
+
+### Publish workflow
+
+1. Start the local Writer server.
+2. Create a new post or select an existing draft/article from the left sidebar.
+3. Write in Markdown. Drafts autosave to your local project.
+4. Drop or paste media into the editor when needed.
+5. Review the preview and choose **PUBLISH TO BLOG** or **UPDATE PUBLISHED POST**.
+6. Open the generated post locally and verify it, then commit and push:
 
 ```bash
+git status
 git add -A
 git commit -m "new post: your title"
 git push
 ```
 
-The Writer creates `posts/<slug>.html`, saves media under `assets/posts/`, and adds a
-post card to the homepage. It refuses to overwrite an existing slug.
+The Writer creates `posts/<slug>.html`, stores uploaded media under `assets/posts/`, and updates the homepage post card. Drafts are local working files and should not be published to GitHub unless you intentionally want to keep them in the repository.
 
-## Markdown features
+## Markdown syntax
 
 - `## Heading`, `### Subheading`, bold, italic, links
 - Fenced code blocks with language labels, inline code
 - Lists, blockquotes, tables and horizontal rules
-- Images/GIFs uploaded through the toolbar
-- Callouts: `:::info ... :::` and `:::warning ... :::`
+- `![alt](../assets/posts/image.png)` for media and `![alt](../assets/diagrams/diagram.svg)` for SVG vectors
+- Mermaid diagrams use fenced blocks tagged `mermaid`; the Writer renders them to inline SVG for crisp display and retains the source in a collapsible section.
+- `:::info ... :::` and `:::warning ... :::` callouts
 
-The preview uses Marked, DOMPurify and Highlight.js from public CDNs, so internet access
-is needed for editor libraries and web fonts. Published articles remain static HTML.
+The editor loads Marked, DOMPurify, Highlight.js, Turndown and Mermaid.js from public CDNs, so internet access is required for editor libraries and web fonts. Published Mermaid diagrams are saved as inline SVG and do not need Mermaid.js at reader time. Published articles remain static HTML.
 
 ## Reactions and comments
 
-See `writer/COMMENTS.md` to enable Giscus via GitHub Discussions. Standard GitHub
-reactions and threaded comments are supported. A custom “100% useful” reaction is not
-available in the standard Giscus widget.
+See `writer/COMMENTS.md` to enable Giscus via GitHub Discussions. For vector and Mermaid diagrams, see `writer/README-DIAGRAMS.md`. Standard GitHub reactions and threaded comments are supported. A custom “100% useful” reaction is not available in the standard Giscus widget.
 
 ## Structure
 
@@ -56,9 +63,16 @@ benzoBlog/
 ├── about.html
 ├── style.css
 ├── site.js
-├── assets/ (profile and post media)
+├── assets/
+│   ├── diagrams/
+│   └── posts/
 ├── posts/
-└── writer/ (local authoring tool)
+└── writer/
+    ├── index.html
+    ├── writer.css
+    ├── writer.js
+    ├── server.py
+    └── data/drafts/  (local autosaved drafts)
 ```
 
 GitHub Pages: Settings → Pages → deploy from `main` / root.
