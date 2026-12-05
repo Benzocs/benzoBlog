@@ -1,4 +1,19 @@
+# Python caches
 __pycache__/
 *.py[cod]
-writer/giscus.json
-writer/data/drafts/
+
+# Local-only Writer; keep it on the author's machine, never in Git
+/writer/
+/writer.backup-*/
+
+# Local-only diagram source files (publish exported SVG/PNG instead)
+/assets/diagrams/
+
+# Local patchers, installers, and maintenance backups
+/BenzoBlog-Media-*.py
+/final-upgrade.py
+/cleanup_reactions.py
+/INSTALL-*.txt
+*.bak*
+*.backup*
+*.broken

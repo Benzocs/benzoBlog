@@ -1,0 +1,6 @@
+exclude:
+  - writer/
+  - writer.backup-*/
+  - assets/diagrams/
+  - '*.py'
+  - '*.bak*'
