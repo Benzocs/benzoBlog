@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMSI va EDR: signature asosidagi tekshiruvlarni tushunish — 0xHandle</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🜂</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <header class="site-head">
+    <div class="mark"><span class="bracket">[</span>0xHandle<span class="bracket">]</span><span class="cursor"></span></div>
+    <nav class="site-nav">
+      <a href="../index.html">Bosh sahifa</a>
+      <a href="../about.html">Men haqimda</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <a class="back-link" href="../index.html"><span class="bracket">←</span> hamma postlar</a>
+
+  <article class="post-body">
+
+    <div class="post-head">
+      <div class="date">05 Dekabr 2026</div>
+      <h1>AMSI va EDR: signature asosidagi tekshiruvlarni tushunish</h1>
+      <div class="meta">
+        <span class="tag">edr</span>
+        <span class="tag">windows</span>
+        <span class="tag">detection</span>
+        <span>4 daqiqa</span>
+      </div>
+    </div>
+
+    <div class="prose">
+
+      <p class="lede">
+        Bu post — shablon sifatida yozilgan. Mazmuni umumiy va jamoat uchun ochiq
+        bo'lgan kontseptsiyalarga asoslangan; o'z postlaringizni yozganda shu
+        tuzilmadan (sarlavha → kirish → bo'limlar → xulosa) foydalanishingiz mumkin.
+      </p>
+
+      <div class="callout">
+        <strong>Eslatma:</strong> Bu yerdagi g'oyalar faqat ta'lim va umumiy tushuncha
+        uchun. Har qanday texnikani faqat yozma ruxsat olingan (authorized) muhitda
+        qo'llang.
+      </div>
+
+      <p>
+        AMSI (Antimalware Scan Interface) — Windows'dagi skriptlarni (PowerShell, VBA,
+        JScript va boshqalar) ishga tushishidan oldin antivirus dvigateliga yuborib,
+        signature va evristika asosida tekshiradigan interfeys qatlami. Ko'pchilik EDR
+        yechimi xuddi shu printsipga — ma'lum belgilarni (string, bayt ketma-ketligi,
+        xulq-atvor naqshi) qidirishga — tayanadi.
+      </p>
+
+      <h2>Nega oddiy obfuskatsiya yetarli emas</h2>
+      <p>
+        Zamonaviy dvigateller faqat statik stringlarni emas, balki dekodlangan yoki
+        ishga tushish vaqtidagi (runtime) formani ham tekshiradi. Shuning uchun faqat
+        belgilarni almashtirish yoki Base64'ga o'rash uzoq muddatli yechim bo'lmaydi —
+        bu "gacha-mushuk" o'yinini signature darajasida davom ettiradi, xolos.
+      </p>
+
+      <h3>Detection nuqtai nazaridan</h3>
+      <p>
+        Himoya tomonidan qaraganda, bitta signaturaga tayanish o'rniga quyidagilarni
+        birgalikda kuzatish ancha barqaror:
+      </p>
+      <ul>
+        <li>Nostandart jarayon daraxtlari (masalan, office ilovasidan <code>powershell.exe</code> chaqirilishi)</li>
+        <li>AMSI natijalarining o'zgaruvchan bo'lishi (bir xil skript turlicha natija berishi)</li>
+        <li>Kam uchraydigan .NET yoki COM obyektlariga murojaat</li>
+        <li>Xotirada imzosiz yoki noodatiy modul yuklanishi</li>
+      </ul>
+
+      <h2>Operator uchun xulosa</h2>
+      <p>
+        Agar maqsad faqat "bitta skanerni aylanib o'tish" bo'lsa, bu qisqa muddatli
+        yutuq. Agar maqsad — real adversary simulatsiyasi bo'lsa, e'tiborni xulq-atvor
+        darajasidagi signallarni kamaytirishga (masalan, kam jarayon yaratish, legitim
+        ish oqimiga yaqinroq harakat qilish) qaratish ko'proq qiymat beradi — va bu
+        xuddi shu topilmalarni himoya jamoasiga ham o'rgatish mumkin bo'lgan material
+        qiladi.
+      </p>
+
+      <h2>Qo'shimcha o'qish uchun</h2>
+      <p>
+        Microsoft'ning rasmiy AMSI hujjatlari va jamoatchilik tomonidan e'lon qilingan
+        tadqiqotlar (MITRE ATT&CK'dagi tegishli texnikalar bilan birga) — bu mavzuni
+        chuqurroq tushunish uchun yaxshi boshlang'ich nuqta.
+      </p>
+
+    </div>
+  </article>
+
+  <footer class="site-foot">
+    <span>&copy; 2026 0xHandle</span>
+    <span>Qurilgan: oddiy HTML + CSS, GitHub Pages orqali joylangan</span>
+  </footer>
+
+</div>
+</body>
+</html>
